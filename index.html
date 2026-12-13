@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ✨</title>
+  <style>
+    :root {
+      --bg1: #14091f;
+      --bg2: #2b1038;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #fff7fb;
+      --muted: #e5c6d8;
+      --accent: #ff5c8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 92, 138, 0.35); }
+      50% { box-shadow: 0 0 30px rgba(255, 92, 138, 0.65); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .heart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 92, 138, 0.18);
+      font-size: 30px;
+      margin-bottom: 16px;
+      animation: floatSlow 3s ease-in-out infinite, pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.4px;
+    }
+
+    p.sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #ff3366);
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .secret-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 158, 187, 0.45);
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      display: none;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .secret-box.show {
+      display: block;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart-badge">💖</div>
+    <h1>Hey Sudu ✨</h1>
+    <p class="sub">
+      මේ page එක මම ඔයා වෙනුවෙන්ම හදපු පොඩි surprise එකක්.
+    </p>
+
+    <button class="btn" id="openBtn" type="button">Tap to Open Your Note 💌</button>
+
+    <div class="secret-box" id="secretBox">
+      ඔයා මගේ ජීවිතේට ආපු දවසේ ඉඳන් හැම දවසක්ම ගොඩක් ලස්සනයි. Thank you for always being with me! ❤️✨
+    </div>
+
+    <div class="footer-note">Made with ❤️</div>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const secretBox = document.getElementById('secretBox');
+
+    openBtn.addEventListener('click', () => {
+      const isShown = secretBox.classList.toggle('show');
+      openBtn.textContent = isShown ? 'Hide Note 🙈' : 'Tap to Open Your Note 💌';
+    });
+  </script>
+</body>
+</html>
